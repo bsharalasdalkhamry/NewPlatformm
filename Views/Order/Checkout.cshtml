@@ -1,0 +1,82 @@
+﻿@model NewPlatform.cartvm.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "تأكيد الطلب";
+}
+
+<h2 class="mb-4">🧾 مراجعة الطلب</h2>
+
+<!-- اسم المورد -->
+<div class="alert alert-secondary">
+    <strong>🏪 المورد:</strong> @Model.Supplier.CompanyName
+</div>
+
+<form asp-action="Checkout"
+      asp-route-supplierId="@Model.Supplier.SupplierId"
+      method="post">
+
+    <!-- جدول المنتجات -->
+    <table class="table table-bordered text-center align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Product.ProductName</td>
+                    <td>@item.PriceAtTime.ToString("N0")</td>
+                    <td>@item.Quantity</td>
+                    <td>@((item.Quantity * item.PriceAtTime).ToString("N0"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- الإجمالي -->
+    <div class="text-end mb-4">
+        <h4>
+            💰 الإجمالي:
+            <span class="text-success fw-bold">
+                @Model.Total.ToString("N0")
+            </span>
+        </h4>
+    </div>
+
+    <!-- عنوان التسليم -->
+    <div class="mb-3">
+        <label class="form-label">📍 عنوان تسليم الطلب</label>
+        <textarea asp-for="DeliveryAddress"
+                  class="form-control"
+                  rows="3"
+                  placeholder="اكتب عنوان التسليم بالتفصيل"
+                  required></textarea>
+        <span asp-validation-for="DeliveryAddress" class="text-danger"></span>
+    </div>
+
+    <!-- تاريخ التسليم -->
+    <div class="mb-4">
+        <label class="form-label">📅 تاريخ التسليم المطلوب</label>
+        <input asp-for="DeliveryDate"
+               type="date"
+               class="form-control"
+               required />
+        <span asp-validation-for="DeliveryDate" class="text-danger"></span>
+    </div>
+
+    <!-- زر التأكيد -->
+    <div class="text-center">
+        <button type="submit" class="btn btn-success btn-lg px-5">
+            ✅ تأكيد الطلب النهائي
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

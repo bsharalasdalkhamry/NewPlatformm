@@ -1,0 +1,64 @@
+﻿@model List<NewPlatform.Models.Order>
+
+<h2 class="mb-4">📦 الطلبات الجديدة</h2>
+
+<table class="table table-bordered text-center">
+    <thead class="table-light">
+        <tr>
+            <th>رقم الطلب</th>
+            <th>العميل</th>
+            <th>تاريخ الطلب</th>
+            <th>العنوان</th>
+            <th>المنتجات</th>
+            <th>الإجمالي</th>
+            <th>إجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.OrderId</td>
+                <td>@order.Client?.User?.FullName ?? "غير متوفر"</td>
+                <td>@order.CreatedAt.ToString("yyyy-MM-dd")</td>
+                <td>@order.DeliveryAddress</td>
+                <td>
+                    <ul class="list-unstyled">
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <li>@item.Product.ProductName (x@item.Quantity)</li>
+                        }
+                    </ul>
+                </td>
+                <td>@order.TotalAmount.ToString("N0")</td>
+                <td>
+                    <button class="btn btn-success btn-sm"
+                            onclick="approveOrder(@order.OrderId)">
+                        ✅ قبول الطلب
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        function approveOrder(orderId) {
+            fetch('/Supplier/ApproveOrder', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ orderId: orderId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                location.reload();
+            })
+            .catch(err => {
+                console.error(err);
+                alert("حدث خطأ أثناء الموافقة على الطلب");
+            });
+        }
+    </script>
+}

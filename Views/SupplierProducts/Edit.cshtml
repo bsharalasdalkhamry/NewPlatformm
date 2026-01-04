@@ -1,0 +1,66 @@
+﻿@model NewPlatform.Models.Product
+
+<h2>تعديل المنتج: @Model.ProductName</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="mb-3">
+        <label>اسم المنتج</label>
+        <input type="text" asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>الوصف</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>السعر</label>
+        <input type="number" asp-for="Price" class="form-control" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label>الكمية</label>
+        <input type="number" asp-for="Stock" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>النوع</label>
+        <input type="text" asp-for="ProductType" class="form-control" />
+    </div>
+
+    <div class="mb-3 form-check">
+        <input type="checkbox" asp-for="IsFeatured" class="form-check-input" />
+        <label class="form-check-label">مميز</label>
+    </div>
+
+    <hr />
+
+    <h4>الصور الحالية</h4>
+    <div class="row">
+        @for (int i = 0; i < Model.ProductImages.Count; i++)
+        {
+            var img = Model.ProductImages.ElementAt(i);
+            <div class="col-md-3 mb-3">
+                <img src="@img.ImageUrl" class="img-thumbnail" />
+                <div class="form-check">
+                    <input type="radio" name="mainImageIndex" value="@i" @(img.IsMain ? "checked" : "") class="form-check-input" />
+                    <label class="form-check-label">الصورة الرئيسية</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="deleteImageIds" value="@img.ImageId" class="form-check-input" />
+                    <label class="form-check-label text-danger">حذف الصورة</label>
+                </div>
+            </div>
+        }
+    </div>
+
+    <hr />
+
+    <h4>إضافة صور جديدة</h4>
+    <input type="file" name="newImages" multiple class="form-control mb-3" />
+
+    <button type="submit" class="btn btn-success">حفظ التعديلات</button>
+    <a href="@Url.Action("MyProducts")" class="btn btn-secondary">رجوع</a>
+</form>

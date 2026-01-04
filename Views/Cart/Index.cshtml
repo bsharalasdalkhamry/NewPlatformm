@@ -1,0 +1,91 @@
+﻿@using NewPlatform.cartvm
+@model List<SupplierCartGroupViewModel>
+
+<h2 class="mb-4">🛒 سلة التسوق</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">السلة فارغة</div>
+}
+else
+{
+    foreach (var group in Model)
+    {
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <strong>المورد:</strong> @group.Supplier.CompanyName
+            </div>
+
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>السعر</th>
+                            <th>الكمية</th>
+                            <th>الإجمالي</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in group.Items)
+                        {
+                            <tr>
+                                <td>@item.Product.ProductName</td>
+                                <td>@item.PriceAtTime.ToString("N0")</td>
+                                <td>
+                                    <input type="number"
+                                           value="@item.Quantity"
+                                           min="1"
+                                           class="form-control"
+                                           onchange="updateQty(@item.CartItemId, this.value)" />
+                                </td>
+                                <td>
+                                    @(item.Quantity* item.PriceAtTime).ToString("N0")
+                                </td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm"
+                                            onclick="removeItem(@item.CartItemId)">
+                                        حذف
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5>
+                        إجمالي المورد: <span class="text-success">
+                            @group.Total.ToString("N0") ريال
+                        </span>
+                    </h5>
+
+                    <a asp-controller="Order"
+                       asp-action="Checkout"
+                       asp-route-supplierId="@group.Supplier.SupplierId"
+                       class="btn btn-primary">
+                        تأكيد الطلب
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+}
+<script>
+    function updateQty(id, qty) {
+        fetch('/Cart/UpdateQuantity', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `cartItemId=${id}&quantity=${qty}`
+        }).then(() => location.reload());
+    }
+
+    function removeItem(id) {
+        fetch('/Cart/Remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `cartItemId=${id}`
+        }).then(() => location.reload());
+    }
+</script>

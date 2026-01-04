@@ -1,0 +1,43 @@
+﻿@using NewPlatform.ViewMS
+@model List<FeaturedProductViewModel>
+
+<div class="featured-slider-container swiper slider-by-type">
+    <div class="swiper-wrapper">
+        @foreach (var p in Model)
+        {
+            <div class="swiper-slide featured-slide">
+                <div class="ad-card">
+                    <img class="ad-image" src="@p.ImageUrl" alt="@p.Name" />
+                    <div class="ad-overlay">
+                        <h3 class="ad-title">@p.Name</h3>
+                        <span class="ad-price">@p.Price ريال</span>
+                        <a href="/Cart/Add/@p.Id" class="ad-btn">أضف للسلة</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <!-- نقاط التحكم -->
+    <div class="swiper-pagination"></div>
+</div>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var swiper = new Swiper(".slider-by-type", {
+                slidesPerView: 1,
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                effect: "slide"
+            });
+        });
+    </script>
+}
+

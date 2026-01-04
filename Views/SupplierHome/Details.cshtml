@@ -1,0 +1,202 @@
+﻿@using NewPlatform.ViewMS
+@model SupplierDetailsViewModel
+
+<!-- ================== CSS داخلي ================== -->
+<style>
+    /* ===== قسم المورد ===== */
+    .supplier-header {
+        background: linear-gradient(135deg, #1f2937, #111827);
+        border-radius: 18px;
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        color: #fff;
+    }
+
+    .supplier-bg-circle img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: contain;
+        background: #fff;
+        padding: 8px;
+        border: 3px solid #eee;
+    }
+
+    /* ===== كروت المنتجات ===== */
+    .card-product {
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+        .card-product:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+        }
+
+        .card-product img {
+            height: 180px;
+            object-fit: contain;
+            padding: 12px;
+            background: #fafafa;
+        }
+
+    /* ===== Footer المنتج ===== */
+    .product-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+        position: relative; /* لتحديد الرسالة فوق الزر */
+    }
+
+    .qty-input {
+        width: 55px;
+        height: 36px;
+        text-align: center;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .ad-btn {
+        background: #198754;
+        color: #fff;
+        border-radius: 10px;
+        padding: 6px 14px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: background .3s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+        .ad-btn:hover {
+            background: #157347;
+            color: #fff;
+        }
+
+    .product-price {
+        font-weight: bold;
+        color: #0d6efd;
+        white-space: nowrap;
+    }
+
+    /* ===== رسالة السلة ===== */
+    .cart-msg {
+        position: absolute;
+        top: -28px; /* فوق الزر */
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.8);
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: bold;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, top 0.3s ease;
+        white-space: nowrap;
+        z-index: 10;
+    }
+
+        .cart-msg.show {
+            opacity: 1;
+            top: -38px; /* يتحرك للأعلى عند الظهور */
+        }
+
+        .cart-msg.success::before {
+            content: "✅ ";
+        }
+
+        .cart-msg.warning::before {
+            content: "⚠️ ";
+        }
+
+        .cart-msg.error::before {
+            content: "❌ ";
+        }
+
+</style>
+
+<!-- ================== قسم المورد ================== -->
+<div class="supplier-header mb-5">
+    @if (!string.IsNullOrEmpty(Model.BackgroundImage))
+    {
+        <div class="supplier-bg-circle">
+            <img src="@Model.BackgroundImage" alt="صورة المورد" />
+        </div>
+    }
+
+    <div>
+        <h2 class="fw-bold mb-2">@Model.Name</h2>
+
+        <!-- التقييم -->
+        <div class="text-warning mb-1">
+            @for (int i = 1; i <= 5; i++)
+            {
+                if (i <= Math.Round(Model.AverageRating))
+                {
+                    <i class="bi bi-star-fill"></i>
+                }
+                else
+                {
+                    <i class="bi bi-star"></i>
+                }
+            }
+        </div>
+
+        <div class="text-light">
+            متوسط التقييم: @Model.AverageRating.ToString("0.0")
+            | عدد التقييمات: @Model.RatingsCount
+        </div>
+    </div>
+</div>
+
+<hr class="mb-5" />
+
+<!-- ================== عرض المنتجات ================== -->
+<div class="row g-4">
+    @foreach (var p in Model.Products)
+    {
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card card-product border-0 shadow-sm h-100">
+                <img src="@p.ImageUrl" class="card-img-top" alt="@p.Name" />
+
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">@p.Name</h6>
+
+                    <!-- Footer جديد -->
+                    <div class="product-footer">
+                        <input type="number"
+                               id="qty-@p.Id"
+                               class="qty-input"
+                               min="1"
+                               value="1" />
+
+                        <a href="javascript:void(0)"
+                           class="ad-btn"
+                           onclick="addToCart(@p.Id)">
+                            أضف للسلة
+                        </a>
+
+                        <!-- الرسالة تظهر فوق الزر -->
+                        <div id="msg-@p.Id" class="cart-msg"></div>
+
+                        <div class="product-price">
+                            @p.Price.ToString("N0") ر.ي
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- ================== JavaScript ================== -->
+<script>
+   
+</script>

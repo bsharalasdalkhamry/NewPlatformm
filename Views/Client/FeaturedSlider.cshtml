@@ -1,0 +1,54 @@
+﻿@model IEnumerable<NewPlatform.Models.Product>
+
+<div class="slider-container">
+    <div class="slides">
+        @foreach (var product in Model)
+        {
+            var mainImage = product.ProductImages.FirstOrDefault(i => i.IsMain)
+            ?? product.ProductImages.FirstOrDefault();
+            <div class="slide">
+                <img src="@mainImage.ImageUrl" alt="@product.ProductName" />
+                <div class="slide-caption">@product.ProductName</div>
+            </div>
+        }
+    </div>
+    <div class="slider-dots"></div>
+</div>
+
+<style>
+    .slider-container { position: relative; overflow: hidden; width: 100%; height: 250px; }
+    .slides { display: flex; transition: transform 0.5s ease; }
+    .slide { min-width: 100%; position: relative; }
+    .slide img { width: 100%; height: 250px; object-fit: cover; }
+    .slide-caption { position: absolute; bottom: 10px; left: 20px; color: white; font-weight: bold; }
+    .slider-dots { text-align: center; margin-top: 10px; }
+    .slider-dots span { display: inline-block; width: 10px; height: 10px; background: gray; border-radius: 50%; margin: 0 5px; cursor: pointer; }
+    .slider-dots .active { background: white; }
+</style>
+
+<script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.querySelector('.slider-dots');
+
+    slides.forEach((_, idx) => {
+        const dot = document.createElement('span');
+        if(idx === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => showSlide(idx));
+        dotsContainer.appendChild(dot);
+    });
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.style.transform = `translateX(-${index * 100}%)`;
+            dotsContainer.children[i].classList.remove('active');
+        });
+        dotsContainer.children[index].classList.add('active');
+        currentIndex = index;
+    }
+
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+    }, 4000);
+</script>

@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - NewPlatform</title>
+
+    <!-- CSS الأساسي -->
+    <link rel="stylesheet" href="~/css/StyleSheet.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css//StyleSheet1.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/NewPlatform.styles.css" asp-append-version="true" />
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- أيقونات -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        @{
+            var userType = Context.Session.GetString("UserType");
+        }
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    NewPlatform
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- القائمة الجانبية -->
+                <div class="sidebar">
+                    <ul>
+                        <li><a href="/"><span>الرئيسية</span></a></li>
+
+                        @if (userType == "Supplier")
+                        {
+                            <li><a href="/Supplier/orders"><span>التنبيهات</span></a></li>
+                            <li><a href="/Supplier/Dashboard"><span>لوحة المورد</span></a></li>
+                            <li><a href="/SupplierProducts/MyProducts"><span>منتجاتي</span></a></li>
+                            <li><a href="/SupplierProducts/Add"><span>إضافة منتج</span></a></li>
+                        }
+
+                        @if (userType == "Admin")
+                        {
+                            <li><a href="/Admin/Dashboard"><span>لوحة المدير</span></a></li>
+                            <li><a href="/Admin/Products"><span>المنتجات</span></a></li>
+                            <li><a href="/Admin/Categories"><span>الأقسام</span></a></li>
+                        }
+
+                        <li><a href="/Account/Logout"><span>تسجيل الخروج</span></a></li>
+                        <li><a href="/cart/index"><span>سلة</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- زر القائمة -->
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="ClientDash" asp-action="Index">
+                                ClientDash
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="cart" asp-action="Index">
+                                Cart
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    @await Html.PartialAsync("_Footer")
+
+    <!-- ================= FOOTER =================
+    <footer class="site-footer text-light">
+        <div class="container py-5">
+            <div class="row text-end">
+
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">اشترك للحصول على عروض خاصة</h6>
+                    <div class="d-flex gap-2">
+                        <input type="email" class="form-control text-end" placeholder="بريدك الإلكتروني">
+                        <button class="btn btn-primary">اشترك</button>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">اتصل بنا</h6>
+                    <p>📞 000000000</p>
+                    <p>📧 talabyah@example.com</p>
+                    <div>
+                        <i class="bi bi-whatsapp fs-4 ms-2"></i>
+                        <i class="bi bi-facebook fs-4"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">روابط سريعة</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">كيف نعمل</a></li>
+                        <li><a href="#">شكاوى / مقترحات</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary">
+            <div class="text-center small">
+                © 2026 NewPlatform - جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer> -->
+    <!-- ========================================== -->
+    <!-- JS الأساسي -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/cart.js" asp-append-version="true"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.getElementById('sidebarToggle');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+    </script>
+
+    <script>
+        new Swiper(".adsSwiper", {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

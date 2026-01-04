@@ -1,0 +1,16 @@
+﻿@model NewPlatform.Models.Admin
+@{
+    ViewData["Title"] = "Complete Admin";
+}
+
+<h2 class="mb-3">إكمال بيانات الأدمن</h2>
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<form asp-action="CompleteAdmin" method="post">
+    <input type="hidden" name="UserId" value="@ViewBag.UserId" />
+
+    
+
+    <button type="submit" class="btn btn-dark">حفظ</button>
+</form>

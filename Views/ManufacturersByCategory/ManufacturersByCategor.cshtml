@@ -1,0 +1,20 @@
+﻿@model IEnumerable<NewPlatform.Models.Manufacturer>
+
+<h2 class="mb-4">المصانع التي توفر منتجات من هذه الفئة</h2>
+
+<div class="row">
+    @foreach (var m in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h4>@m.ManufacturerName</h4>
+                <p>الدولة: @m.Country</p>
+
+                <a class="btn btn-primary mt-2"
+                   href="@Url.Action("ProductsBManufacturer", "ProductsByManufacturer", new { id = m.ManufacturerId })">
+                    عرض منتجات المصنع
+                </a>
+            </div>
+        </div>
+    }
+</div>

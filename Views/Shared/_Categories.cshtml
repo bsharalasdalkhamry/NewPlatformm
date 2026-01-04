@@ -1,0 +1,78 @@
+﻿@using NewPlatform.ViewMS
+@model List<CategoryViewModel>
+
+<div class="categories">
+    @foreach (var c in Model)
+    {
+        <div class="category">
+            <img src="@c.ImageUrl" alt="@c.Name" />
+            <h4>@c.Name</h4>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const categories = document.querySelectorAll(".category");
+            categories.forEach((cat, index) => {
+                cat.style.opacity = 0;
+                cat.style.transform = "translateY(30px) scale(0.95)";
+
+                setTimeout(() => {
+                    cat.style.transition = "all 0.7s cubic-bezier(0.4, 0, 0.2, 1)";
+                    cat.style.opacity = 1;
+                    cat.style.transform = "translateY(0) scale(1)";
+                }, index * 150); // كل قسم يظهر بعد الآخر بفاصل 150ms
+            });
+        });
+    </script>
+}
+
+}
+<style>
+    .categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin: 30px 0;
+    }
+
+    .category {
+        width: 180px;
+        text-align: center;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f8f9fa;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+        .category img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .category h4 {
+            margin: 10px 0;
+            font-size: 1rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* تأثير Hover */
+        .category:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+
+            .category:hover img {
+                transform: scale(1.08);
+            }
+
+    
+</style>

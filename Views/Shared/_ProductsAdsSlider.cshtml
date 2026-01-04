@@ -1,0 +1,175 @@
+﻿@using NewPlatform.ViewMS
+@model List<ProductAdViewModel>
+
+<h1>المنتجات الرائجة</h1>
+
+<div class="swiper adsSwiper">
+    <div class="swiper-wrapper">
+
+        @foreach (var item in Model)
+        {
+            <div class="swiper-slide ad-slide">
+
+                <a asp-controller="Products"
+                   asp-action="Details"
+                   asp-route-id="@item.Id"
+                   class="ad-link">
+
+                    <!-- السعر في رأس الصورة -->
+                    <div class="price-top">
+                        @item.Price.ToString("N0") ريال
+                    </div>
+
+                    <img src="@item.ImageUrl" alt="@item.Name" />
+
+                    <!-- Footer overlay: اسم المنتج + اسم المورد + زر إضافة للسلة -->
+                    <div class="ad-footer">
+                        <div class="product-info">
+                            <h3 class="product-name">@item.Name</h3>
+
+                            <a asp-controller="SupplierHome"
+                               asp-action="Details"
+                               asp-route-id="@item.SId"
+                               class="supplier-link">
+                                <i class="bi bi-shop"></i>
+                                @item.SupplierName
+                            </a>
+                        </div>
+
+                        <button class="add-to-cart-btn"
+                                onclick="addToCart(@item.Id)">
+                            🛒 إضافة للسلة
+                        </button>
+                    </div>
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+    <div class="swiper-pagination"></div>
+</div>
+<style>
+    .adsSwiper {
+        width: 100%;
+        height: 350px;
+        margin-bottom: 30px;
+        background-color: rgba(30, 30, 30, 0.2); /* خلفية داكنة خفيفة */
+    }
+
+    .ad-slide {
+        position: relative;
+        overflow: hidden; /* لمنع تجاوز الفوتر للصورة */
+    }
+
+        /* الصورة */
+        .ad-slide img {
+            width: 90%;
+            height: auto;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            border-radius: 12px;
+            transition: transform 0.6s ease-in-out;
+        }
+
+    .swiper-slide-active img {
+        transform: scale(1.05);
+    }
+
+    /* السعر في الأعلى */
+    .price-top {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: rgba(255, 193, 7, 0.9);
+        color: #000;
+        padding: 5px 12px;
+        font-weight: bold;
+        border-radius: 12px;
+        z-index: 10;
+        font-size: 16px;
+    }
+
+    /* Footer overlay */
+    .ad-footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: rgba(0,0,0,0.4); /* أقل وضوح افتراضي */
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        opacity: 0.9;
+    }
+
+    /* Footer Hover effect */
+    .ad-slide:hover .ad-footer {
+        background: rgba(0,0,0,0.75); /* يصبح أكثر وضوحًا عند Hover */
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+
+    /* معلومات المنتج */
+    .product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: #fff;
+    }
+
+    .product-name {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    /* رابط المورد */
+    .supplier-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        color: #e0e0e0;
+        text-decoration: none;
+        opacity: 0.9;
+        transition: all 0.3s ease;
+    }
+
+        .supplier-link i {
+            font-size: 15px;
+            color: #ffc107;
+        }
+
+        .supplier-link:hover {
+            color: #ffc107;
+            opacity: 1;
+            transform: translateX(-3px);
+        }
+
+    /* زر إضافة للسلة داخل الفوتر */
+    .add-to-cart-btn {
+        background: #28a745;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: .3s;
+        white-space: nowrap;
+    }
+
+        .add-to-cart-btn:hover {
+            background: #ff9800;
+            transform: scale(1.05);
+        }
+
+   
+</style>

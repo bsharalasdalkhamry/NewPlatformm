@@ -1,0 +1,65 @@
+﻿@model IEnumerable<NewPlatform.Models.Product>
+
+<h2 class="mb-4">منتجاتي</h2>
+
+<div class="row">
+    @foreach (var product in Model)
+    {
+        var mainImage = product.ProductImages.FirstOrDefault(img => img.IsMain)
+        ?? product.ProductImages.FirstOrDefault();
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                @if (mainImage != null)
+                {
+                    <img src="@Url.Content("~/uploads/products/" + mainImage.ImageUrl)"
+                         class="card-img-top" alt="@product.ProductName" />
+                }
+                else
+                {
+                    <img src="@Url.Content("~/images/no-image.png")"
+                         class="card-img-top" alt="No Image" />
+                }
+
+                <div class="card-body">
+                    <h5 class="card-title">@product.ProductName</h5>
+                    <p class="card-text"><strong>السعر:</strong> @product.Price.ToString("0.##") ريال</p>
+
+                    <p class="card-text"><strong>الكمية:</strong> @product.Stock</p>
+                    @if (product.IsFeatured)
+                    {
+                        <span class="badge bg-success">مميز</span>
+                    }
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+                    <a href="@Url.Action("Edit", "SupplierProducts", new { id = product.ProductId })"
+                       class="btn btn-primary btn-sm">تعديل</a>
+                    <a href="@Url.Action("Delete", "SupplierProducts", new { id = product.ProductId })"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('هل أنت متأكد من حذف هذا المنتج؟');">حذف</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+ /* ارتفاع ثابت لكل الصور */
+<style>
+    .card-img-top {
+        height: 220px; /* ارتفاع ثابت لكل الصور */
+        object-fit: cover; /* قص الصورة بشكل متناسق */
+        width: 100%; /* ملء العرض بالكامل */
+        border-radius: 8px 8px 0 0; /* زخرفة جميلة اختيارية */
+        background-color: #f2f2f2; /* خلفية إذا لم تظهر الصورة */
+    }
+
+    .card-img-top {
+        height: 250px;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+</style>

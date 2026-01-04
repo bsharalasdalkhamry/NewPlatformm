@@ -1,0 +1,36 @@
+﻿@model IEnumerable<NewPlatform.Models.ViewModels.CategoryVM>
+
+<h2 class="mb-4">فئات المنتجات</h2>
+
+<div class="row">
+    @foreach (var c in Model)
+    {
+        // اختيار الصورة الرئيسية أو أول صورة
+        var img = c.FirstProduct?.ProductImages.FirstOrDefault(i => i.IsMain)
+        ?? c.FirstProduct?.ProductImages.FirstOrDefault();
+
+        <div class="col-md-3 mb-3">
+            <a href="/SupplierProducts/CategoryProducts?type=@c.Category">
+                <div class="card p-2 text-center">
+
+                    @if (img != null)
+                    {
+                        <img src="@Url.Content("~/uploads/products/" + img.ImageUrl)"
+                             class="img-fluid rounded"
+                             style="height:180px; object-fit:contain;"
+                             alt="@c.Category" />
+                    }
+                    else
+                    {
+                        <img src="@Url.Content("~/uploads/products/no-image.png")"
+                             class="img-fluid rounded"
+                             style="height:180px; object-fit:contain;"
+                             alt="No Image" />
+                    }
+
+                    <h5 class="mt-2">@c.Category</h5>
+                </div>
+            </a>
+        </div>
+    }
+</div>

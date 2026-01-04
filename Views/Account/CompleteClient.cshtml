@@ -1,0 +1,32 @@
+﻿@model Client
+@{
+    ViewData["Title"] = "CompleteClientDetails";
+}
+
+<h1>CompleteClientDetails</h1>
+
+<h2>مرحبا بك عزيزي العميل </h2>
+<h2> قم باكمال البيانات </h2>
+
+<form asp-action="SaveClientDetails" method="post">
+
+    <div class="border p-3 mt-4">
+
+        <input type="hidden" name="UserId" value="@ViewBag.UserId" />
+       
+        <div class="mb-3">
+
+            <label asp-for="Address">العنوان</label>
+            <input asp-for="Address" class="form-control" />
+        </div>
+
+        
+    </div>
+
+
+    <button type="submit" class="btn btn-primary" style="width:150pt">حفظ</button>
+    <a asp-controller="Userss" asp-action="U" class="btn btn-secondary" style="width:150pt">BAck</a>
+
+</form>}
+
+

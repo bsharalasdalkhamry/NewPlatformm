@@ -1,0 +1,29 @@
+﻿@using NewPlatform.ViewMS
+@model HomeDashboardViewModel
+
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+@if (Model.FeaturedProducts.Any())
+{
+    @await Html.PartialAsync("_FeaturedSlider", Model.FeaturedProducts)
+}
+
+@if (Model.Counters != null)
+{
+    @await Html.PartialAsync("_Counters", Model.Counters)
+}
+@await Html.PartialAsync("_ProductsAdsSlider", Model.AdsProducts)
+
+@if (Model.Categories.Any())
+{
+    <h2 class="text-center mt-4">تسوق حسب الفئات</h2>
+    @await Html.PartialAsync("_Categories", Model.Categories)
+}
+
+}
+
+
+
+

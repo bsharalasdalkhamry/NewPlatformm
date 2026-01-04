@@ -1,0 +1,45 @@
+﻿@model NewPlatform.Models.Cart
+
+<h2>🛒 سلة التسوق</h2>
+
+@if (Model == null || !Model.CartItems.Any())
+{
+    <p>السلة فارغة</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.CartItems)
+            {
+                <tr>
+                    <td>@item.Product.ProductName</td>
+                    <td>@item.PriceAtTime.ToString("N0") ريال</td>
+                    <td>
+                        <input type="number" value="@item.Quantity" min="1" onchange="updateQty(@item.CartItemId, this.value)" />
+                    </td>
+                    <td>@(item.Quantity* item.PriceAtTime).ToString("N0") ريال</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="removeItem(@item.CartItemId)">❌</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>
+        المجموع الكلي:
+        @Model.CartItems.Sum(i => i.Quantity * i.PriceAtTime).ToString("N0") ريال
+    </h4>
+
+    <button class="btn btn-warning" onclick="clearCart()">تفريغ السلة</button>
+}

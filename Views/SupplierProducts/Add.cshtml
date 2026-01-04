@@ -1,0 +1,48 @@
+﻿@model NewPlatform.Models.Product
+
+<h2>➕ إضافة منتج جديد</h2>
+
+<form asp-action="Add" method="post" enctype="multipart/form-data">
+
+    <div>
+        <label>اسم المنتج:</label>
+        <input asp-for="ProductName" class="form-control" required />
+    </div>
+
+    <div>
+        <label>الوصف:</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div>
+        <label>السعر:</label>
+        <input asp-for="Price" type="number" step="0.01" required />
+    </div>
+
+    <div>
+        <label>المخزون:</label>
+        <input asp-for="Stock" type="number" required />
+    </div>
+
+    <div>
+        <label>الصورة الرئيسية:</label>
+        <select name="mainImageIndex" class="form-control" required>
+            <option value="0">الصورة 1</option>
+            <option value="1">الصورة 2</option>
+            <option value="2">الصورة 3</option>
+            <option value="3">الصورة 4</option>
+            <option value="4">الصورة 5</option>
+        </select>
+    </div>
+
+    <div>
+        <label>صور المنتج:</label>
+        <input type="file" name="images" multiple class="form-control" required />
+        <p>يمكن رفع أكثر من صورة</p>
+    </div> 
+    <div>
+        <label>نوع المنتج:</label>
+        <input asp-for="ProductType" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">✔️ حفظ المنتج</button>
+</form>

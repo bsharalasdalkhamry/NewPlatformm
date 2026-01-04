@@ -1,0 +1,36 @@
+﻿@model IEnumerable<NewPlatform.Models.Product>
+
+<h2 class="mt-4 mb-4 text-center">منتجات المصنع</h2>
+
+<div class="row">
+
+    @foreach (var product in Model)
+    {
+        var mainImage = product.ProductImages.FirstOrDefault(i => i.IsMain)?.ImageUrl
+        ?? product.ProductImages.FirstOrDefault()?.ImageUrl
+        ?? "no-image.png"; // صورة افتراضية
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm">
+
+                <!-- صورة المنتج -->
+                <img src="@Url.Content("~/uploads/products/" + mainImage)"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;"
+                     alt="@product.ProductName" />
+
+                <div class="card-body text-center">
+                    <h5 class="card-title">@product.ProductName</h5>
+                    <p class="card-text text-muted">@product.Price ريال</p>
+
+                    <a href="@Url.Action("Details", "Products", new { id = product.ProductId })"
+                       class="btn btn-primary">
+                        تفاصيل المنتج
+                    </a>
+
+                </div>
+               
+            </div>
+        </div>
+    }
+</div>

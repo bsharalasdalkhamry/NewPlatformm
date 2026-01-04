@@ -1,0 +1,19 @@
+﻿@model NewPlatform.Models.Product
+
+<h2>@Model.ProductName</h2>
+
+<img src="@(Model.ProductImages.Any(pi => pi.IsMain)
+        ? "/uploads/products/" + Model.ProductImages.First(pi => pi.IsMain).ImageUrl
+        : "/images/no-image.png")"
+     alt="@Model.ProductName"
+     style="max-width:300px;" />
+
+<p>السعر: @Model.Price.ToString("N0") ريال</p>
+<p>الوصف: @Model.Description</p>
+
+<button class="btn btn-primary"
+        onclick="addToCart(@Model.ProductId)">
+    إضافة إلى السلة 🛒
+</button>
+
+

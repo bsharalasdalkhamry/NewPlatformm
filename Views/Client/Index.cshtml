@@ -1,0 +1,160 @@
+﻿@model NewPlatform.Models.ViewModels.HomeDashboardViewModel
+
+<div class="container mt-4">
+
+    <!-- Slider للمنتجات المميزة -->
+    <h2>المنتجات المميزة</h2>
+    <div class="slider-wrapper position-relative">
+        <div id="featuredSlider" class="slider-container">
+            @foreach (var product in Model.FeaturedProducts)
+            {
+                var mainImage = product.AllImages.FirstOrDefault() ?? "/images/no-image.png";
+                <div class="slide">
+                    <a href="/Product/Details/@product.Id">
+                        <img src="@Url.Content("~/uploads/products/" + mainImage)" alt="@product.Name" />
+                    </a>
+                    <div class="caption">
+                        <h3>@product.Name</h3>
+                        <p>@product.Price.ToString("0.##") $</p>
+                        <p>@product.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- أزرار السابق / التالي -->
+        <a class="prev">&#10094;</a>
+        <a class="next">&#10095;</a>
+
+        <!-- النقاط -->
+        <div class="dots-wrapper text-center mt-2">
+            @for (int i = 0; i < Model.FeaturedProducts.Count; i++)
+            {
+                <span class="dot"></span>
+            }
+        </div>
+    </div>
+
+    <!-- عرض الفئات -->
+    <!-- عرض الفئات -->
+    <h2 class="mt-5">الفئات</h2>
+
+    <div class="row">
+        @foreach (var category in Model.Categories)
+        {
+            <div class="col-md-3 mb-3">
+                <a href="@Url.Action("MByCategor", "ManufacturersByCategory", new { type = category.Name })"
+                   class="text-decoration-none text-dark">
+
+
+                    <div class="card shadow-sm">
+                        <img src="@Url.Content("~/uploads/products/" + category.ImageUrl)"
+                             class="card-img-top"
+                             alt="@category.Name"
+                             style="height: 200px; object-fit: cover;">
+
+                        <div class="card-body text-center">
+                            <h5 class="card-title">@category.Name</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+</div>
+
+<style>
+    .slider-container {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .slide {
+        display: none;
+        text-align: center;
+        position: relative;
+    }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+    .caption {
+        background-color: rgba(0,0,0,0.5);
+        color: white;
+        padding: 10px;
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+    }
+
+    .dots-wrapper {
+        margin-top: 10px;
+    }
+
+    .dot {
+        height: 12px;
+        width: 12px;
+        margin: 0 5px;
+        background-color: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+        .dot.active {
+            background-color: #717171;
+        }
+</style>
+
+<script>
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide");
+    const dots = document.getElementsByClassName("dot");
+
+    function showSlide(index) {
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+            dots[i].classList.remove("active");
+        }
+        slides[index].style.display = "block";
+        dots[index].classList.add("active");
+    }
+
+    function nextSlide() {
+        slideIndex = (slideIndex + 1) % slides.length;
+        showSlide(slideIndex);
+    }
+
+    function prevSlide() {
+        slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+        showSlide(slideIndex);
+    }
+
+    // تفعيل النقاط والأزرار
+    document.querySelector(".next").addEventListener("click", nextSlide);
+    document.querySelector(".prev").addEventListener("click", prevSlide);
+
+    for (let i = 0; i < dots.length; i++) {
+        dots[i].addEventListener("click", function () {
+            slideIndex = i;
+            showSlide(slideIndex);
+        });
+    }
+
+    // عرض أول شريحة
+    showSlide(slideIndex);
+
+    // تغيير تلقائي كل 5 ثواني
+    setInterval(nextSlide, 5000);
+</script>
+b
